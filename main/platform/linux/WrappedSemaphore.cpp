@@ -23,9 +23,9 @@ int WrappedSemaphore::twait(long milliseconds) {
 
   gettimeofday(&tv, 0);
 
-  long nsec = tv.tv_usec * 1000 + (milliseconds % 1000) * 1000000;
-  ts.tv_sec = tv.tv_sec + milliseconds / 1000 + nsec / 1000000000;
-  ts.tv_nsec = nsec % 1000000000;
+  ts.tv_nsec = tv.tv_usec * 1000 + (milliseconds % 1000) * 1000000;
+  ts.tv_sec = tv.tv_sec + milliseconds / 1000 + ts.tv_nsec / 1000000000;
+  ts.tv_nsec %= 1000000000;
 
   return sem_timedwait(&this->semaphoreHandle, &ts);
 }
